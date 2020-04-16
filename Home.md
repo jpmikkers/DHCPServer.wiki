@@ -8,6 +8,7 @@ Also don't forget to disable your windows firewall or configure some firewall ru
 
 I've added some comments below to clarify
 
+```cs
     // construct dhcp server, give it a writable path on disk where it can write some administration file containing the active leases
     m_Server = new DHCPServer(Program.GetClientInfoPath(m_Config.Name,m_Config.Address));
 
@@ -55,6 +56,7 @@ I've added some comments below to clarify
 
     // and start it!
     m_Server.Start();
+```
 
 ## How to add firewall rules
 
