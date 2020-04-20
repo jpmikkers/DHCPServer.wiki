@@ -9,7 +9,7 @@ Also don't forget to disable your windows firewall or configure some firewall ru
 I've added some comments below to clarify
 
 ```cs
-    // construct dhcp server, give it a writable path on disk where it can write some administration file containing the active leases
+    // construct dhcp server, give it a full path to a xml file that will be created and filled with information about the active leases
     m_Server = new DHCPServer(Program.GetClientInfoPath(m_Config.Name,m_Config.Address));
 
     // set the endpoint where the DHCP server should be listening, this is the address of your local network card (e.g. 192.168.1.1)
