@@ -1,5 +1,11 @@
 Welcome to the DHCPServer wiki!
 
+## How to add firewall rules
+If your DHCP server is running on a real network you should add a firewall rule to allow DHCP UDP traffic. This can be done by running the following commands as admin:
+
+    netsh advfirewall firewall add rule name="DotNetDHCPServer" dir=in action=allow protocol=UDP localport=67
+    netsh advfirewall firewall add rule name="DotNetDHCPServer" dir=out action=allow protocol=UDP localport=67 
+
 ## How to embed a DHCP server
 If you want to **embed** the DHCP server in your application, you only need the DHCPLibrary.dll that my .sln creates.
 Then to start up your own server from within your program, look at the code in **DHCPResurrector.cs** starting line 75. Essentially it constructs a server, configures it, then starts it.
@@ -57,10 +63,3 @@ I've added some comments below to clarify
     // and start it!
     m_Server.Start();
 ```
-
-## How to add firewall rules
-
-If your DHCP server is running on a real network you should add a firewall rule to allow DHCP UDP traffic. This can be done by running the following commands as admin:
-
-    netsh advfirewall firewall add rule name="DotNetDHCPServer" dir=in action=allow protocol=UDP localport=67
-    netsh advfirewall firewall add rule name="DotNetDHCPServer" dir=out action=allow protocol=UDP localport=67 
