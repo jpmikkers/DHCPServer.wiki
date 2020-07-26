@@ -6,6 +6,20 @@ If your DHCP server is running on a real network you should add a firewall rule 
     netsh advfirewall firewall add rule name="DotNetDHCPServer" dir=in action=allow protocol=UDP localport=67
     netsh advfirewall firewall add rule name="DotNetDHCPServer" dir=out action=allow protocol=UDP localport=67 
 
+## How to set the Router/Gateway option (dhcp option 3)
+Add the following entry to the Options section in **Configuration.xml** (typically located at **C:\ProgramData\JPMikkers\DHCP Server\Configuration.xml**). You should specify at least one gateway address.
+
+```xml
+      ...
+      <OptionConfiguration xsi:type="OptionConfigurationRouter">
+        <Mode>Default</Mode>
+        <Addresses>
+          <Address>192.168.1.1</Address>
+        </Addresses>
+      </OptionConfiguration>
+      ...
+```
+
 ## How to embed a DHCP server
 If you want to **embed** the DHCP server in your application, you only need the DHCPLibrary.dll that my .sln creates.
 Then to start up your own server from within your program, look at the code in **DHCPResurrector.cs** starting line 75. Essentially it constructs a server, configures it, then starts it.
